@@ -12,6 +12,13 @@
   </head>
 
   <body>
+    <nav class="navbar navbar-light bg-light mb-4 px-3">
+      <%= link_to "Yelp MVP", restaurants_path, class: "navbar-brand" %>
+      <div>
+        <%= link_to "All restaurants", restaurants_path, class: "btn btn-outline-secondary btn-sm me-2" %>
+        <%= link_to "New restaurant", new_restaurant_path, class: "btn btn-primary btn-sm" %>
+      </div>
+    </nav>
     <%= yield %>
   </body>
 </html>
