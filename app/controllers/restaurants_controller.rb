@@ -1,8 +1,7 @@
 class RestaurantsController < ApplicationController
   def index
-    @restaurants = Restaurant.all
+    @restaurants = Restaurant.includes(:reviews).all
   end
-
 
   def new
     @restaurant = Restaurant.new
@@ -19,7 +18,9 @@ class RestaurantsController < ApplicationController
 
   def show
     @restaurant = Restaurant.find(params[:id])
+    @review = Review.new
   end
+
 
   private
 

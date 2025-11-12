@@ -1,5 +1,5 @@
 <h1><%= @restaurant.name %></h1>
-<p><strong>Category:</strong> <%= @restaurant.category %></p>
+<p><strong>Category:</strong> <%= @restaurant.category.capitalize %></p>
 <p><strong>Address:</strong> <%= @restaurant.address %></p>
 <p><strong>Phone:</strong> <%= @restaurant.phone_number %></p>
 
@@ -18,7 +18,11 @@
   <p>No reviews yet.</p>
 <% end %>
 
+<h3>Add a Review</h3>
+<%#= render "reviews/form", restaurant: @restaurant, review: Review.new %>
+<%# before refactoring %>
+<%= render "reviews/form", restaurant: @restaurant, review: (@review || Review.new) %>
+
 <p>
-  <%= link_to "+ Add a Review", new_restaurant_review_path(@restaurant) %> |
   <%= link_to "Back to Restaurants' List", restaurants_path %>
 </p>

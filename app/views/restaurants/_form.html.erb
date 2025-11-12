@@ -2,6 +2,6 @@
   <%= f.input :name %>
   <%= f.input :address %>
   <%= f.input :phone_number %>
-  <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+  <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select Restaurant Category" %>
   <%= f.submit "Save", class: "btn btn-primary" %>
 <% end %>
